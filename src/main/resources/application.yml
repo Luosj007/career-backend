@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: career-guide-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/career_guide?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    # 数据库下划线字段（sub_category）自动映射到实体驼峰字段（subCategory）
+    map-underscore-to-camel-case: true
+    # 开发阶段打印 SQL 到控制台，方便看每条接口实际执行了什么
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+
+# JWT 配置
+jwt:
+  # 签名密钥，HS256 要求至少 32 字节。上线/换机器前务必更换。
+  secret: career-guide-jwt-secret-key-please-change-in-production-2026
+  expire-days: 7
